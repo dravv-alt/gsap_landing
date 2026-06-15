@@ -1,0 +1,29 @@
+import React from 'react'
+import {Navlinks} from "../constants/index.js"
+
+const Navbar = () => {
+  return (
+    <header>
+        <nav>
+            <img src="\logo.svg" alt="apple logo" />
+            <ul>
+                {Navlinks.map(({label})=> ( // ({label}) ==> object destructuring , .map() ==> loops through every item in an array
+                    <li key={label}>
+                        <a href={label}>{label}</a>
+                    </li>
+                ))}
+            </ul>
+            <div className="flex-center gap-4">
+                <button>
+                    <img src="/search.svg" alt="search" />
+                </button>
+                <button>
+                    <img src="/cart.svg" alt="cart" />
+                </button>
+            </div>
+        </nav>
+    </header>
+  )
+}
+
+export default Navbar
